@@ -1,0 +1,66 @@
+# CLH-MAX NTT-512 benchmark outputs (raw)
+# Machine: Intel(R) Xeon(R) Processor @ 2.10GHz, 1 core used (shared sandbox; timings vary between runs)
+# gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 | Python/numpy: 3.12.3 2.5.4
+# Date: 2026-12-19
+# The C program checks, before timing, that the direct and the NTT products give identical outputs.
+
+## python3 Scripts/clh_max_ref_ntt.py --bench   (messages in Spanish: 'fria' = A transformed each time, 'guardada' = A cached)
+CLH-MAX-512 (k=2, q=2663): equivalencia con el codigo original OK
+CLH-MAX-768 (k=3, q=3329): equivalencia con el codigo original OK
+CLH-MAX-1024 (k=4, q=3643): equivalencia con el codigo original OK
+TODAS LAS PRUEBAS OK
+A) Solo aritmetica del anillo: una matriz-vector A*s (mediana, microsegundos)
+               ring_mul x k^2   NTT (A fria)   NTT (A guardada)
+CLH-MAX-512            184            916                552
+CLH-MAX-768            430           1274                691
+CLH-MAX-1024           774           1810               1079
+
+B) KEM completo (mediana, milisegundos); la matriz A se memoriza en AMBAS versiones,
+   de modo que la diferencia es solo el producto en el anillo
+               operacion   original    NTT-512
+CLH-MAX-512   keygen          1.23       2.24
+CLH-MAX-512   encaps          0.69       2.06
+CLH-MAX-512   decaps          0.86       3.08
+CLH-MAX-768   keygen          2.26       3.50
+CLH-MAX-768   encaps          1.14       2.24
+CLH-MAX-768   decaps          1.47       3.80
+CLH-MAX-1024  keygen          3.32       3.17
+CLH-MAX-1024  encaps          1.80       1.90
+CLH-MAX-1024  decaps          2.17       2.85
+
+Tiempos de numpy/Python en esta maquina: orientativos, no extrapolables a C ni SIMD.
+
+## gcc -O3 -march=native -o bench Scripts/bench_ntt512.c && ./bench   (run 9 times)
+k=2 q=2663 | directo   33.91 us | NTT-512 (A fria)   71.35 us | NTT-512 (A guardada)   38.43 us
+k=3 q=3329 | directo   71.79 us | NTT-512 (A fria)  116.64 us | NTT-512 (A guardada)   44.90 us
+k=4 q=3643 | directo  126.62 us | NTT-512 (A fria)  190.48 us | NTT-512 (A guardada)  113.70 us
+k=2 q=2663 | directo   33.21 us | NTT-512 (A fria)   54.55 us | NTT-512 (A guardada)   34.74 us
+k=3 q=3329 | directo   71.38 us | NTT-512 (A fria)  127.67 us | NTT-512 (A guardada)   53.89 us
+k=4 q=3643 | directo  138.65 us | NTT-512 (A fria)  227.39 us | NTT-512 (A guardada)  116.06 us
+k=2 q=2663 | directo   33.22 us | NTT-512 (A fria)   69.66 us | NTT-512 (A guardada)   30.24 us
+k=3 q=3329 | directo   69.16 us | NTT-512 (A fria)  123.32 us | NTT-512 (A guardada)   75.55 us
+k=4 q=3643 | directo  128.10 us | NTT-512 (A fria)  238.72 us | NTT-512 (A guardada)  108.30 us
+k=2 q=2663 | directo   31.94 us | NTT-512 (A fria)   68.05 us | NTT-512 (A guardada)   46.23 us
+k=3 q=3329 | directo   79.58 us | NTT-512 (A fria)  122.95 us | NTT-512 (A guardada)   57.38 us
+k=4 q=3643 | directo  127.59 us | NTT-512 (A fria)  211.70 us | NTT-512 (A guardada)   87.26 us
+k=2 q=2663 | directo   33.38 us | NTT-512 (A fria)   75.53 us | NTT-512 (A guardada)   39.86 us
+k=3 q=3329 | directo   75.92 us | NTT-512 (A fria)  133.52 us | NTT-512 (A guardada)   63.29 us
+k=4 q=3643 | directo  129.39 us | NTT-512 (A fria)  235.55 us | NTT-512 (A guardada)  113.02 us
+k=2 q=2663 | directo   31.27 us | NTT-512 (A fria)   44.93 us | NTT-512 (A guardada)   26.49 us
+k=3 q=3329 | directo   83.00 us | NTT-512 (A fria)  113.81 us | NTT-512 (A guardada)   51.78 us
+k=4 q=3643 | directo  128.94 us | NTT-512 (A fria)  213.57 us | NTT-512 (A guardada)  104.40 us
+k=2 q=2663 | directo   37.99 us | NTT-512 (A fria)   72.42 us | NTT-512 (A guardada)   36.80 us
+k=3 q=3329 | directo   70.01 us | NTT-512 (A fria)  135.03 us | NTT-512 (A guardada)   60.53 us
+k=4 q=3643 | directo  157.88 us | NTT-512 (A fria)  232.68 us | NTT-512 (A guardada)  106.95 us
+k=2 q=2663 | directo   34.49 us | NTT-512 (A fria)   70.71 us | NTT-512 (A guardada)   31.10 us
+k=3 q=3329 | directo   74.43 us | NTT-512 (A fria)  129.20 us | NTT-512 (A guardada)   49.71 us
+k=4 q=3643 | directo  133.20 us | NTT-512 (A fria)  233.61 us | NTT-512 (A guardada)  104.11 us
+k=2 q=2663 | directo   33.23 us | NTT-512 (A fria)   65.39 us | NTT-512 (A guardada)   37.44 us
+k=3 q=3329 | directo   73.11 us | NTT-512 (A fria)  126.74 us | NTT-512 (A guardada)   61.81 us
+k=4 q=3643 | directo  129.15 us | NTT-512 (A fria)  256.42 us | NTT-512 (A guardada)  116.45 us
+
+## Summary of the 9 C runs above (microseconds per A*s; best / median)  [directo = direct, fria = A transformed each time, guardada = A cached]
+k | direct | NTT-512, A transformed each time | NTT-512, A cached
+2 | 31.3 / 33.2 | 44.9 / 69.7 | 26.5 / 36.8
+3 | 69.2 / 73.1 | 113.8 / 126.7 | 44.9 / 57.4
+4 | 126.6 / 129.2 | 190.5 / 232.7 | 87.3 / 108.3
