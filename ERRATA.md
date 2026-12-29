@@ -1,3 +1,16 @@
+# CLH-MAX — Errata and changelog
+
+## Version 2.2.0 (December 2026) — DOI 10.5281/zenodo.25770128
+
+Additions to version 2.1.1. **No result, table, parameter or claim of earlier versions is changed or retracted.**
+
+1. **New file `ClhMaxFO.lean`.** Lean 4 (core library only, no `sorry`; `#print axioms` on the main theorem reports only `propext`). Formalises the deterministic part of the `FO^⊥̸` transform: correctness of decapsulation, its two branches, and that decapsulation can be simulated from the list of queried messages. The probabilistic part and the reduction to MLWE are **not** formalised. `lakefile.lean` now lists the module.
+2. **Section 9, benchmark.** Version 2.1.1 stated that no implementation was benchmarked. Added `Scripts/bench_ntt512.c`, `Scripts/clh_max_ref_ntt.py` and `Results/ntt_bench_output.txt`. Result (untuned C, best of nine runs on a shared machine): the NTT-512 product is slower than a direct product that exploits the small operand unless the transform of `A` is cached; with `A` cached the gain is within the noise for `k = 2` and about 1.2 to 1.5 times for `k = 3, 4`. In the `numpy` reference the NTT variant computes the ring product more slowly than the direct convolution. No claim is made against optimised ML-KEM implementations. The bound and the 64-bit accumulation argument for `P = 469762049` were added.
+3. **Section 5.** New paragraph on recent quantum algorithms for lattices (Anthropic, November 2026). The module-lattice results are stated for power-of-two cyclotomic rings and do not cover `Z[X]/Φ_257`; no claim is made about extensions.
+4. **Section 4, sizes.** The tables assume 12-bit packing; the reference implementation hashes a 16-bit-per-coefficient encoding of `c` in `K = H(m‖c)`. A canonical encoding of `c` is needed for a full specification.
+5. **Sections 1, 10, 11, 12.** Contributions, comparison table, artifact list and open problems (iii) to (v) updated accordingly; open problem (iv) now also asks whether the techniques of the recent quantum algorithms extend to prime-conductor rings.
+6. **Paths.** File paths in the text, `README.md` and the scripts table now use the folder names of the repository (`Scripts/`, `Results/`, `paper/CLH_MAX.pdf`).
+
 ## Version 2.1.1 (2026-11-25) — DOI 10.5281/zenodo.24545562
 
 Corrections to version 2.1.0. **No result, table, parameter or claim changes.**
@@ -7,7 +20,6 @@ Corrections to version 2.1.0. **No result, table, parameter or claim changes.**
 3. **Section 11.** Added the DOI of version 2.1.1 and a sentence stating what changed.
 
 Other numerical statements in Sections 3 and 9 (multiplicative orders modulo 257, the count of 1142 moduli below 20000, 3329 mod 512 and ord_512(3329), primality of P = 469762049, the bound 932,352) were re-verified by direct computation.
-# CLH-MAX — Errata and changelog
 
 ## v1 → v2.0.0
 
